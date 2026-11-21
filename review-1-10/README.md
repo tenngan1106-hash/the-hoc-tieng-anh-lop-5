@@ -26,7 +26,7 @@
    - **Thì Quá khứ đơn (Past Simple):** Động từ `was/were`, trợ động từ `did`, quy tắc thêm `-ed` và 4 động từ bất quy tắc then chốt (`went`, `saw`, `bought`, `had`).
    - **Bản đồ Trọng âm (Word Stress):** Quy tắc danh/tính 2 âm tiết nhấn âm 1, động/giới nhấn âm 2; phân biệt đuôi `-teen` (nhấn âm 2) vs `-ty` (nhấn âm 1).
 
-4. 🎯 **Tab 4 — 20 Câu Luyện Dịch & Viết Câu Phản Xạ:**
+4. 🎯 **Tab 4 — 40 Câu Luyện Dịch & Viết Câu Phản Xạ:**
    - 20 câu dịch hai chiều Anh - Việt chuẩn cấu trúc đề thi học kỳ 1 (mỗi Unit 2 câu).
    - Hỗ trợ gõ kiểm tra và nút `👁️ Xem đáp án & IPA` hiển thị lời giải chi tiết và audio phát âm.
 
