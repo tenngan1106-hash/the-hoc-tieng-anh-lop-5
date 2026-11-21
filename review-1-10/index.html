@@ -379,7 +379,8 @@
 
         const playPromise = player.play();
         if (playPromise !== undefined) {
-          playPromise.catch(() => {
+          playPromise.catch((err) => {
+            if (err && err.name === 'AbortError') return;
             speakWithWebSpeech(clean, rate);
           });
         }
