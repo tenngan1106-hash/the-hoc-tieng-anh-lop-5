@@ -744,28 +744,39 @@
 
           </div>
 
-          <!-- Unit Filter Pills -->
-          <div class="flex items-center gap-1.5 overflow-x-auto custom-scroll bg-white p-2.5 rounded-2xl border border-slate-200">
-            ${[11,12,13,14,15,16,17,18,19,20].map(u => `
-              <button onclick="selectSubFilter('${u}')" class="px-3 py-1 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${vocabSubFilter === String(u) ? 'bg-teal-600 text-white shadow-sm' : 'bg-slate-50 text-slate-700 hover:bg-slate-100'}">
-                Unit ${u}
-              </button>
-            `).join('')}
+          <!-- Unit Filter Pills (Grid Wrap - Không bị cuộn ngang) -->
+          <div class="bg-white p-3 rounded-2xl sm:rounded-3xl border border-slate-200 shadow-sm space-y-2">
+            <div class="text-[11px] font-black uppercase text-slate-400 px-1 tracking-wider">
+              📌 Chọn nhanh Unit (Học kỳ 2):
+            </div>
+            <div class="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
+              ${[11,12,13,14,15,16,17,18,19,20].map(u => `
+                <button onclick="selectSubFilter('${u}')" class="py-2 px-1 rounded-xl text-xs font-extrabold transition-all text-center ${vocabSubFilter === String(u) ? 'bg-teal-600 text-white shadow-sm scale-102 ring-2 ring-teal-400' : 'bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200/80'}">
+                  Unit ${u}
+                </button>
+              `).join('')}
+            </div>
           </div>
       `;
 
       if (vocabViewMode === 'card') {
         // FLASHCARD VIEW
         html += `
-          <!-- Word Navigation Pills -->
-          <div class="flex items-center gap-2 overflow-x-auto custom-scroll py-1">
-            ${list.map((v, idx) => `
-              <button onclick="selectVocabByIndex(${idx})" class="px-3 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap border transition-all flex items-center gap-1.5 ${idx === currentVocabIdx ? 'bg-teal-600 text-white border-teal-600 shadow-md scale-105' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">
-                <span>${v.icon}</span>
-                <span>${v.word}</span>
-                ${isLearned(v.id) ? '<span class="text-amber-400">★</span>' : ''}
-              </button>
-            `).join('')}
+          <!-- Word Quick Selector Box (Xếp tầng như các Lesson - Không bị cắt chữ) -->
+          <div class="bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 shadow-sm border border-slate-200 space-y-2.5">
+            <div class="flex items-center justify-between text-xs font-black text-slate-500 uppercase tracking-wider px-1">
+              <span>👉 Chọn nhanh từ vựng (${list.length} từ):</span>
+              <span class="text-teal-700 font-bold">${currentVocabIdx + 1} / ${list.length} từ</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${list.map((v, idx) => `
+                <button onclick="selectVocabByIndex(${idx})" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 border-2 transition-all ${idx === currentVocabIdx ? 'bg-teal-600 text-white border-teal-600 shadow-md scale-102 ring-2 ring-teal-300' : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200'}">
+                  <span>${v.icon}</span>
+                  <span>${v.word}</span>
+                  ${isLearned(v.id) ? '<span class="text-amber-400">★</span>' : ''}
+                </button>
+              `).join('')}
+            </div>
           </div>
 
           <!-- Master Flashcard (2 Columns) -->
@@ -1314,13 +1325,18 @@
 
           </div>
 
-          <!-- Unit Pills Bar -->
-          <div class="flex items-center gap-1.5 overflow-x-auto custom-scroll bg-white p-2.5 rounded-2xl border border-slate-200">
-            ${[11,12,13,14,15,16,17,18,19,20].map(u => `
-              <button onclick="setPracticeFilter('${u}')" class="px-3 py-1 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${practiceFilter === String(u) ? 'bg-teal-600 text-white shadow-sm' : 'bg-slate-50 text-slate-700 hover:bg-slate-100'}">
-                Unit ${u}
-              </button>
-            `).join('')}
+          <!-- Unit Pills Bar (Grid Wrap) -->
+          <div class="bg-white p-3 rounded-2xl sm:rounded-3xl border border-slate-200 shadow-sm space-y-1.5">
+            <div class="text-[11px] font-black uppercase text-slate-400 px-1 tracking-wider">
+              📌 Lọc câu luyện dịch theo Unit:
+            </div>
+            <div class="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
+              ${[11,12,13,14,15,16,17,18,19,20].map(u => `
+                <button onclick="setPracticeFilter('${u}')" class="py-2 px-1 rounded-xl text-xs font-extrabold transition-all text-center ${practiceFilter === String(u) ? 'bg-teal-600 text-white shadow-sm ring-2 ring-teal-400' : 'bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200'}">
+                  Unit ${u}
+                </button>
+              `).join('')}
+            </div>
           </div>
 
           <!-- Practice Grid (2 Columns) -->
@@ -1406,13 +1422,18 @@
             <p class="text-xs sm:text-sm text-slate-500 max-w-2xl mx-auto">Chuẩn ma trận đề thi cuối năm của Bộ Giáo dục: 10 câu/đề có phát âm, trọng âm, ngữ pháp, đọc hiểu & giao tiếp thực tế.</p>
           </div>
 
-          <!-- Exam Selection Tabs -->
-          <div class="flex items-center gap-2 overflow-x-auto custom-scroll bg-white p-2.5 rounded-2xl border border-slate-200">
-            ${EXAMS_DATA.map(e => `
-              <button onclick="selectExam(${e.id})" class="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all whitespace-nowrap ${e.id === activeExamId ? 'bg-teal-600 text-white shadow-md' : 'bg-slate-50 text-slate-700 hover:bg-slate-100'}">
-                Đề ${e.id}
-              </button>
-            `).join('')}
+          <!-- Exam Selection Tabs (Grid Wrap) -->
+          <div class="bg-white p-3 rounded-2xl sm:rounded-3xl border border-slate-200 shadow-sm space-y-1.5">
+            <div class="text-[11px] font-black uppercase text-slate-400 px-1 tracking-wider">
+              📝 Chọn đề thi thử (10 Đề chuẩn Bộ GD&ĐT):
+            </div>
+            <div class="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
+              ${EXAMS_DATA.map(e => `
+                <button onclick="selectExam(${e.id})" class="py-2.5 px-1 rounded-xl text-xs font-black transition-all text-center ${e.id === activeExamId ? 'bg-teal-600 text-white shadow-md ring-2 ring-teal-400' : 'bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200'}">
+                  Đề ${e.id}
+                </button>
+              `).join('')}
+            </div>
           </div>
       `;
 
