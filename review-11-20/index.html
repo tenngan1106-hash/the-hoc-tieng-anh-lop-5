@@ -206,7 +206,88 @@
     let examTimerInterval = null;
     let examTimeLeft = 600; // 10 minutes in seconds
 
-    let playbackToken = 0;
+    // STORAGE HELPERS
+    function getLearnedSet() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? new Set(JSON.parse(raw)) : new Set();
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function toggleLearned(wordId) {
+      const set = getLearnedSet();
+      if (set.has(wordId)) {
+        set.delete(wordId);
+        showToast('Đã bỏ đánh dấu thuộc từ này', 'ℹ️');
+      } else {
+        set.add(wordId);
+        showToast('Tuyệt vời! Đã thuộc thêm 1 từ vựng ⭐', '⭐');
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...set]));
+      renderContent();
+    }
+
+    function isLearned(wordId) {
+      return getLearnedSet().has(wordId);
+    }
+
+    function getPracticeLearnedSet() {
+      try {
+        const raw = localStorage.getItem(PRACTICE_STORAGE_KEY);
+        return raw ? new Set(JSON.parse(raw)) : new Set();
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function togglePracticeLearned(id) {
+      const set = getPracticeLearnedSet();
+      if (set.has(id)) {
+        set.delete(id);
+        showToast('Đã bỏ đánh dấu câu này', 'ℹ️');
+      } else {
+        set.add(id);
+        showToast('Xuất sắc! Đã thuần thục câu này ⭐', '⭐');
+      }
+      localStorage.setItem(PRACTICE_STORAGE_KEY, JSON.stringify([...set]));
+      renderContent();
+    }
+
+    function isPracticeLearned(id) {
+      return getPracticeLearnedSet().has(id);
+    }
+
+    function resetLearnedProgress() {
+      if (confirm('Em có chắc chắn muốn đặt lại toàn bộ tiến độ đã thuộc của Unit 11–20 không?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(PRACTICE_STORAGE_KEY);
+        showToast('Đã đặt lại tiến độ học tập!', '🔄');
+        renderContent();
+      }
+    }
+
+    // TOAST NOTIFICATION
+    let toastTimeout = null;
+    function showToast(msg, icon = '✓') {
+      const el = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-msg');
+      const iconEl = document.getElementById('toast-icon');
+      if (!el || !msgEl || !iconEl) return;
+      msgEl.innerText = msg;
+      iconEl.innerText = icon;
+      el.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => hideToast(), 2500);
+    }
+
+    function hideToast() {
+      const el = document.getElementById('toast');
+      if (el) el.classList.add('translate-y-20', 'opacity-0');
+    }
+
+        let playbackToken = 0;
 
     // AUDIO ENGINE (Fast & Resilient with Web Speech fallback)
     function stopAudio() {
