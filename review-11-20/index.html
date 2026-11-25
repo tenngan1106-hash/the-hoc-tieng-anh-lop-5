@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+  <meta name="referrer" content="no-referrer">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ôn Tập & Luyện Thi Unit 11–20 · Tiếng Anh 5 Global Success (Học Kỳ 2 Toàn Diện)</title>
@@ -328,46 +329,57 @@
     }
 
     function playAudio(text, customSpeed) {
-      stopAudio();
-      if (!text || typeof text !== 'string') return;
-      
-      const currentToken = ++playbackToken;
-      const player = document.getElementById('app-audio-player');
-      const rate = customSpeed !== undefined ? customSpeed : currentSpeed;
-      const clean = String(text).replace(/\s*—\s*/g, '. ').trim();
-      
-      showToast(`Đang đọc (${rate}x): "${clean}"`, '🔊');
-      
-      if (player) {
-        const q = encodeURIComponent(clean);
-        const url = `https://translate.googleapis.com/translate_tts?ie=UTF-8&tl=en&client=tw-ob&q=${q}`;
-        
-        player.src = url;
-        player.playbackRate = rate;
-        
-        player.onended = function() {
-          if (currentToken === playbackToken) hideToast();
-        };
-        
-        player.onerror = function() {
-          if (currentToken === playbackToken) {
-            speakWithWebSpeech(clean, rate, currentToken);
-          }
-        };
-        
-        const playPromise = player.play();
-        if (playPromise !== undefined) {
-          playPromise.catch((err) => {
-            // If aborted because user clicked another word, DO NOT trigger fallback!
-            if (currentToken !== playbackToken) return;
-            if (err && err.name === 'AbortError') return;
-            speakWithWebSpeech(clean, rate, currentToken);
-          });
-        }
-      } else {
-        speakWithWebSpeech(clean, rate, currentToken);
+  stopAudio();
+  if (!text) return;
+
+  const rate = customSpeed || currentSpeed || 1.0;
+  const clean = String(text).replace(/\s*—\s*/g, '. ').trim();
+  const toast = document.getElementById('audio-toast');
+  const toastMsg = document.getElementById('toast-msg');
+
+  if (toast && toastMsg) {
+    toastMsg.textContent = 'Đang phát âm (' + rate + 'x): "' + (clean.length > 36 ? clean.substring(0, 36) + '...' : clean) + '"';
+    toast.classList.remove('hidden');
+    toast.classList.add('flex');
+  }
+
+  // 1. PRIMARY: Web Speech API (Synchronous inside user click - 100% reliable)
+  if ('speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.resume();
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = 'en-US';
+      u.rate = rate;
+
+      const voices = window.speechSynthesis.getVoices();
+      if (voices && voices.length > 0) {
+        const enVoice = voices.find(v => v.lang.startsWith('en') && (v.name.includes('Natural') || v.name.includes('Google') || v.name.includes('Samantha') || v.name.includes('Siri') || v.default))
+                     || voices.find(v => v.lang.startsWith('en'));
+        if (enVoice) u.voice = enVoice;
       }
+
+      u.onend = hideToast;
+      u.onerror = hideToast;
+
+      window.speechSynthesis.speak(u);
+      return;
+    } catch (err) {
+      console.warn('SpeechSynthesis error:', err);
     }
+  }
+
+  // 2. FALLBACK: Audio player
+  const player = document.getElementById('app-audio-player');
+  if (player) {
+    const q = encodeURIComponent(clean);
+    player.src = 'https://translate.googleapis.com/translate_tts?ie=UTF-8&tl=en&client=tw-ob&q=' + q;
+    player.playbackRate = rate;
+    player.onended = hideToast;
+    player.onerror = hideToast;
+    player.play().catch(hideToast);
+  }
+}
 
     // SAFE CALLERS FOR INLINE BUTTONS (NO ESCAPING BUGS)
     function playCurrentVocab(speed) {

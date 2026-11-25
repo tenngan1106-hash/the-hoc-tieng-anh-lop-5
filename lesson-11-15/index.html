@@ -2849,19 +2849,19 @@
     const clean = String(text).replace(/[\/]/g, '').trim();
     if (!clean) return;
 
+    // 1. PRIMARY: Web Speech API (Synchronous inside user click - 100% reliable)
+    if ('speechSynthesis' in window) {
+      playSpeechSynth(clean);
+      return;
+    }
+
+    // 2. Fallback
     try {
       const googleUrl = `https://translate.googleapis.com/translate_tts?ie=UTF-8&tl=en&client=tw-ob&q=${encodeURIComponent(clean)}`;
       const audio = new Audio(googleUrl);
       audio.playbackRate = speechRate;
-      const playPromise = audio.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          playSpeechSynth(clean);
-        });
-      }
-    } catch (e) {
-      playSpeechSynth(clean);
-    }
+      audio.play().catch(() => {});
+    } catch (e) {}
   }
 
   function playSpeechSynth(text) {

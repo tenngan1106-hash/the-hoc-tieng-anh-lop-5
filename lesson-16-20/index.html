@@ -2858,26 +2858,22 @@
       text = target.getAttribute('data-speech') || target.innerText || '';
     }
     if (!text) return;
+    const clean = String(text).replace(/[\/]/g, '').trim();
+    if (!clean) return;
 
-    // Clean text for audio playback
-    const cleanText = text.replace(/[\/\[\]\(\)]/g, ' ').replace(/\s+/g, ' ').trim();
-    if (!cleanText) return;
-
-    try {
-      // 1. Try Google Translate TTS
-      const url = `https://translate.googleapis.com/translate_tts?ie=UTF-8&tl=en&client=tw-ob&q=${encodeURIComponent(cleanText)}`;
-      const audio = new Audio(url);
-      audio.playbackRate = speechRate;
-      const playPromise = audio.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(() => {
-          // Fallback to browser SpeechSynthesis
-          fallbackSpeech(cleanText);
-        });
-      }
-    } catch (err) {
-      fallbackSpeech(cleanText);
+    // 1. PRIMARY: Web Speech API (Synchronous inside user click - 100% reliable)
+    if ('speechSynthesis' in window) {
+      playSpeechSynth(clean);
+      return;
     }
+
+    // 2. Fallback
+    try {
+      const googleUrl = `https://translate.googleapis.com/translate_tts?ie=UTF-8&tl=en&client=tw-ob&q=${encodeURIComponent(clean)}`;
+      const audio = new Audio(googleUrl);
+      audio.playbackRate = speechRate;
+      audio.play().catch(() => {});
+    } catch (e) {}
   }
 
   function fallbackSpeech(text) {

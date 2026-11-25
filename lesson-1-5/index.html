@@ -1974,54 +1974,65 @@ function isLearned(id) {
 // Audio Engine (Google Translate TTS + Web Speech fallback)
 function playAudio(text, customSpeed) {
   stopVocalAudio();
-  const player = document.getElementById('app-audio-player');
+  if (!text) return;
+
+  const rate = customSpeed || (typeof currentSpeed !== 'undefined' ? currentSpeed : 1.0);
+  const cleanText = String(text).replace(/\s*—\s*/g, '. ').trim();
   const toast = document.getElementById('audio-toast');
   const toastMsg = document.getElementById('toast-msg');
 
-  if (!player || !text) return;
-
-  const rate = customSpeed || currentSpeed;
-  const cleanText = text.replace(/\s*—\s*/g, '. ').trim();
-  const q = encodeURIComponent(cleanText);
-  const url = 'https://translate.googleapis.com/translate_tts?ie=UTF-8&tl=en&client=tw-ob&q=' + q;
-
-  player.src = url;
-  player.playbackRate = rate;
-
   if (toast && toastMsg) {
-    toastMsg.textContent = 'Đang đọc (' + rate + 'x): "' + (cleanText.length > 42 ? cleanText.substring(0, 42) + '...' : cleanText) + '"';
+    toastMsg.textContent = 'Đang đọc (' + rate + 'x): "' + (cleanText.length > 40 ? cleanText.substring(0, 40) + '...' : cleanText) + '"';
     toast.classList.remove('hidden');
     toast.classList.add('flex');
   }
 
-  player.onended = function() {
-    if (toast) {
-      toast.classList.add('hidden');
-      toast.classList.remove('flex');
-    }
-  };
-
-  player.onerror = function() {
-    if ('speechSynthesis' in window) {
+  // 1. PRIMARY: Web Speech API (Called synchronously within user tap/click - 100% reliable on iOS & Android)
+  if ('speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.resume();
       const u = new SpeechSynthesisUtterance(cleanText);
       u.lang = 'en-US';
       u.rate = rate;
-      u.onend = () => {
-        if (toast) {
-          toast.classList.add('hidden');
-          toast.classList.remove('flex');
-        }
-      };
-      window.speechSynthesis.speak(u);
-    } else if (toast) {
-      toast.classList.add('hidden');
-      toast.classList.remove('flex');
-    }
-  };
 
-  player.play().catch(() => {
-    player.onerror();
-  });
+      const voices = window.speechSynthesis.getVoices();
+      if (voices && voices.length > 0) {
+        const enVoice = voices.find(v => v.lang.startsWith('en') && (v.name.includes('Natural') || v.name.includes('Google') || v.name.includes('Samantha') || v.name.includes('Siri') || v.default))
+                     || voices.find(v => v.lang.startsWith('en'));
+        if (enVoice) u.voice = enVoice;
+      }
+
+      u.onend = function() {
+        if (toast) { toast.classList.add('hidden'); toast.classList.remove('flex'); }
+      };
+      u.onerror = function() {
+        if (toast) { toast.classList.add('hidden'); toast.classList.remove('flex'); }
+      };
+
+      window.speechSynthesis.speak(u);
+      return;
+    } catch (e) {
+      console.warn('SpeechSynthesis error, falling back:', e);
+    }
+  }
+
+  // 2. FALLBACK: Audio player
+  const player = document.getElementById('app-audio-player');
+  if (player) {
+    const q = encodeURIComponent(cleanText);
+    player.src = 'https://translate.googleapis.com/translate_tts?ie=UTF-8&tl=en&client=tw-ob&q=' + q;
+    player.playbackRate = rate;
+    player.onended = function() {
+      if (toast) { toast.classList.add('hidden'); toast.classList.remove('flex'); }
+    };
+    player.onerror = function() {
+      if (toast) { toast.classList.add('hidden'); toast.classList.remove('flex'); }
+    };
+    player.play().catch(() => {
+      if (toast) { toast.classList.add('hidden'); toast.classList.remove('flex'); }
+    });
+  }
 }
 
 function stopVocalAudio() {
