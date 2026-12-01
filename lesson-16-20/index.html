@@ -283,17 +283,6 @@
       </div>
 
       <div class="p-4 sm:p-6 space-y-4">
-        <!-- Simulator Bar (for classroom demo without microphone) -->
-        <div id="speech-mock-bar" class="p-2.5 sm:p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div class="flex items-center gap-1.5 font-extrabold text-slate-600">
-            <span>🧪</span>
-            <span>Thử nghiệm nhanh (không cần Micro):</span>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" id="btn-mock-correct" onclick="runSpeechMock(true)" class="pulse-btn px-2.5 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 border border-emerald-300 text-emerald-800 font-black transition">✓ Thử đọc chuẩn 100%</button>
-            <button type="button" id="btn-mock-partial" onclick="runSpeechMock(false)" class="pulse-btn px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 font-black transition">⚠️ Thử lệch âm đuôi / 1 từ</button>
-          </div>
-        </div>
 
         <!-- Listening View -->
         <div id="speech-listening-view" class="py-3 flex flex-col items-center justify-center space-y-4 text-center">
@@ -312,7 +301,7 @@
             <p id="speech-target-prompt-vi" class="text-xs text-slate-600 font-semibold italic"></p>
           </div>
           <div class="flex flex-wrap items-center justify-center gap-2">
-            <button type="button" onclick="stopSpeechEarly()" class="pulse-btn px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-black inline-flex items-center gap-1.5 shadow transition">
+            <button type="button" onclick="stopSpeechEarly()" class="pulse-btn px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-black inline-flex items-center gap-1.5 shadow transition border border-transparent">
               <span>⏹</span>
               <span>Dừng đọc &amp; Chấm điểm ngay</span>
             </button>
@@ -379,7 +368,7 @@
 
           <!-- Actions -->
           <div class="flex flex-wrap items-center gap-2.5 pt-1">
-            <button type="button" onclick="restartSpeechTest()" class="pulse-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black inline-flex items-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow transition">
+            <button type="button" onclick="restartSpeechTest()" class="pulse-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black inline-flex items-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow transition border border-transparent">
               <span>🔄</span>
               <span>Đọc lại lần nữa</span>
             </button>
@@ -400,7 +389,7 @@
             <span class="text-xl">⚠️</span>
             <div class="space-y-1">
               <p id="speech-error-message" class="font-black text-rose-900"></p>
-              <p class="text-rose-700 text-xs font-semibold">Mẹo: Em hãy mở bằng Google Chrome / Microsoft Edge và cấp quyền Micro, hoặc dùng nút <strong>🧪 Thử nghiệm nhanh</strong> ở trên để trải nghiệm ngay!</p>
+              <p class="text-rose-700 text-xs font-semibold">Mẹo: Em hãy mở bằng Google Chrome / Microsoft Edge và cấp quyền Micro để luyện đọc chấm điểm trực tiếp!</p>
             </div>
           </div>
           <div class="flex gap-2">
@@ -3442,13 +3431,13 @@ async function speakChunksThenFull(sentIdx) {
 
           <!-- Bottom Action Buttons -->
           <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
-            <button data-speech="${escAttr(v.word)}" onclick="playAudio(this)" class="pulse-btn py-2.5 px-3 bg-indigo-600 hover:bg-indigo-700 text-white font-black rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm">
+            <button data-speech="${escAttr(v.word)}" onclick="playAudio(this)" class="pulse-btn py-2.5 px-3 bg-indigo-600 hover:bg-indigo-700 text-white font-black rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm border-2 border-transparent">
               <span>🔊</span><span>Đọc từ</span>
             </button>
-            <button data-speech="${escAttr(v.example)}" onclick="playAudio(this)" class="pulse-btn py-2.5 px-3 bg-slate-900 hover:bg-slate-800 text-white font-black rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm">
+            <button data-speech="${escAttr(v.example)}" onclick="playAudio(this)" class="pulse-btn py-2.5 px-3 bg-slate-900 hover:bg-slate-800 text-white font-black rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm border-2 border-transparent">
               <span>🎧</span><span>Đọc ví dụ</span>
             </button>
-            <button type="button" onclick="startSpeechTest('${escJs(v.word)}', '${escJs(v.ipa)}', '${escJs(v.meaning)}', 'word', 'Từ vựng')" class="pulse-btn py-2.5 px-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm">
+            <button type="button" onclick="startSpeechTest('${escJs(v.word)}', '${escJs(v.ipa)}', '${escJs(v.meaning)}', 'word', 'Từ vựng')" class="pulse-btn py-2.5 px-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm border-2 border-transparent">
               <span>🎙️</span><span>Nói từ</span>
             </button>
             <button type="button" onclick="startSpeechTest('${escJs(v.example)}', '${escJs(v.exampleIpa || '')}', '${escJs(v.exampleVi || v.meaning)}', 'sentence', 'Câu ví dụ')" class="pulse-btn py-2.5 px-3 bg-teal-50 hover:bg-teal-100 text-teal-800 border-2 border-teal-200 font-black rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-1.5">
@@ -3473,7 +3462,7 @@ async function speakChunksThenFull(sentIdx) {
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-black uppercase border border-indigo-200">Mẫu câu ${idx + 1}</span>
                 <div class="flex flex-wrap items-center gap-1.5">
-                  <button data-speech="${escAttr(item.en)}" onclick="playAudio(this); _g5MarkSentenceLearned(${idx})" class="pulse-btn px-3 py-1 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-black flex items-center gap-1 shadow-sm">
+                  <button data-speech="${escAttr(item.en)}" onclick="playAudio(this); _g5MarkSentenceLearned(${idx})" class="pulse-btn px-3 py-1 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-black flex items-center gap-1 shadow-sm border border-transparent">
                     <span>🔊</span><span>Nghe cả câu</span>
                   </button>
                   <button type="button" onclick="playAudio('${escJs(item.en)}', 0.75)" class="pulse-btn px-2.5 py-1 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 rounded-xl text-xs font-black">
@@ -3482,7 +3471,7 @@ async function speakChunksThenFull(sentIdx) {
                   <button type="button" onclick="speakChunksThenFull(${idx}); _g5MarkSentenceLearned(${idx})" class="pulse-btn px-2.5 py-1 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 rounded-xl text-xs font-black">
                     🎧 Cụm → Câu
                   </button>
-                  <button type="button" onclick="startSpeechTest('${escJs(item.en)}', '${escJs(item.ipa)}', '${escJs(item.vi)}', 'sentence', 'Mẫu câu ${idx + 1}')" class="pulse-btn px-3 py-1 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-xl text-xs font-black shadow-sm">
+                  <button type="button" onclick="startSpeechTest('${escJs(item.en)}', '${escJs(item.ipa)}', '${escJs(item.vi)}', 'sentence', 'Mẫu câu ${idx + 1}')" class="pulse-btn px-3 py-1 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-xl text-xs font-black shadow-sm border border-transparent">
                     🎙️ Đọc thử
                   </button>
                 </div>
@@ -3529,7 +3518,7 @@ async function speakChunksThenFull(sentIdx) {
                   <div id="chunk-built-${idx}" class="min-h-[42px] p-2 rounded-xl bg-white border-2 border-dashed border-emerald-300 flex flex-wrap gap-1.5 items-center"></div>
                   <div id="chunk-options-${idx}" class="flex flex-wrap gap-1.5"></div>
                   <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" onclick="checkChunkGame(${idx})" class="pulse-btn px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-sm">✓ Kiểm tra</button>
+                    <button type="button" onclick="checkChunkGame(${idx})" class="pulse-btn px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-sm border border-transparent">✓ Kiểm tra</button>
                     <button type="button" onclick="undoChunkGame(${idx})" class="pulse-btn px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-black">↩ Hoàn tác</button>
                   </div>
                   <div id="chunk-feedback-${idx}" class="hidden rounded-xl p-2.5 text-xs font-bold"></div>
@@ -3803,7 +3792,7 @@ async function speakChunksThenFull(sentIdx) {
                 </div>
                 <div id="practice-grade-${idx}" class="hidden"></div>
                 <div class="grid grid-cols-2 gap-2">
-                  <button type="button" onclick="gradePracticeTyping(${idx})" class="pulse-btn py-2 px-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black text-xs flex items-center justify-center gap-1 shadow-sm">
+                  <button type="button" onclick="gradePracticeTyping(${idx})" class="pulse-btn py-2 px-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black text-xs flex items-center justify-center gap-1 shadow-sm border border-transparent">
                     <span>✓ Chấm bài gõ</span>
                   </button>
                   <button type="button" onclick="togglePracticeAnswer(${idx})" class="pulse-btn py-2 px-3 bg-white hover:bg-slate-100 text-indigo-700 border border-indigo-200 rounded-xl font-black text-xs flex items-center justify-center gap-1">
@@ -4381,7 +4370,7 @@ function _g5MarkSentenceLearned(sentIdx) {
 
       const rec = createFreshSpeechRecognizer();
       if (!rec) {
-        showSpeechError('Trình duyệt hiện tại chưa hỗ trợ Web Speech API. Hãy mở bằng Google Chrome hoặc Microsoft Edge, hoặc dùng nút Thử nghiệm nhanh ở trên!');
+        showSpeechError('Trình duyệt hiện tại chưa hỗ trợ Web Speech API. Hãy mở bằng Google Chrome hoặc Microsoft Edge để dùng Micro nhé!');
         return;
       }
 
@@ -4396,7 +4385,7 @@ function _g5MarkSentenceLearned(sentIdx) {
       } catch (err) {
         cleanupMicAndRecording();
         isSpeechListening = false;
-        showSpeechError('Không thể khởi động Micro ngay lúc này. Hãy thử bấm lại hoặc dùng nút Thử nghiệm nhanh!');
+        showSpeechError('Không thể khởi động Micro ngay lúc này. Hãy kiểm tra quyền Micro trên trình duyệt và bấm Thử lại nhé!');
       }
     }
 
@@ -4430,41 +4419,6 @@ function _g5MarkSentenceLearned(sentIdx) {
       document.getElementById('speech-error-message').textContent = msg;
     }
 
-    function runSpeechMock(perfect) {
-      cleanupMicAndRecording();
-      clearTimeout(speechTimeoutId);
-      if (speechRecognizer) {
-        try {
-          speechRecognizer.onstart = null;
-          speechRecognizer.onresult = null;
-          speechRecognizer.onerror = null;
-          speechRecognizer.onend = null;
-          speechRecognizer.abort();
-        } catch (e) {}
-        speechRecognizer = null;
-      }
-      isSpeechListening = false;
-      if (perfect) {
-        evaluateSpokenEnglish(speechTarget.en);
-      } else {
-        const words = speechTarget.en.split(/\s+/);
-        if (words.length <= 1) {
-          const w = words[0] || '';
-          evaluateSpokenEnglish(w.length > 2 ? w.slice(0, -1) : 'wrong');
-        } else {
-          // Drop last letter of a word with 's' or drop one word for realistic demo
-          const mod = words.slice();
-          const sIdx = mod.findIndex(w => /[a-z]{3,}s\b/i.test(w));
-          if (sIdx !== -1) {
-            mod[sIdx] = mod[sIdx].replace(/s\b/i, '');
-          } else {
-            mod[Math.min(1, mod.length - 1)] = 'something';
-          }
-          if (mod.length > 3) mod.pop();
-          evaluateSpokenEnglish(mod.join(' '));
-        }
-      }
-    }
 
     function evaluateSpokenEnglish(spoken) {
       document.getElementById('speech-listening-view').classList.add('hidden');
